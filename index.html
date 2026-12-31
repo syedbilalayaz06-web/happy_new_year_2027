@@ -4,13 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy New Year 2027 — Billuu &amp; Barkuu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-1: #04050c;
-      --bg-2: #0c1026;
+      --bg-1: #050711;
+      --bg-2: #0d122b;
       --pink: #ff4d8d;
       --gold: #ffd166;
       --cyan: #64dfdf;
@@ -22,11 +19,11 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
     body {
-      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #171d40 0%, var(--bg-2) 45%, var(--bg-1) 100%);
+      background: radial-gradient(circle at 50% 0%, #182047 0%, var(--bg-2) 48%, var(--bg-1) 100%);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
@@ -36,7 +33,6 @@
       justify-content: center;
     }
 
-    /* Fullscreen Starfield & Fireworks Canvas */
     #bgCanvas {
       position: fixed;
       inset: 0;
@@ -46,7 +42,6 @@
       pointer-events: none;
     }
 
-    /* Floating Music Pill */
     .music-pill {
       position: fixed;
       top: 16px;
@@ -57,20 +52,13 @@
       gap: 8px;
       padding: 9px 16px;
       border-radius: 999px;
-      background: rgba(12, 16, 38, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(13, 18, 43, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--text);
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .music-pill:hover {
-      transform: translateY(-1px);
-      border-color: var(--pink);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     .music-dot {
@@ -83,15 +71,8 @@
     .music-pill.playing .music-dot {
       background: #38ef7d;
       box-shadow: 0 0 10px #38ef7d;
-      animation: pulseDot 1s infinite alternate;
     }
 
-    @keyframes pulseDot {
-      from { transform: scale(0.9); opacity: 0.7; }
-      to { transform: scale(1.3); opacity: 1; }
-    }
-
-    /* Scene Container */
     .scene {
       position: relative;
       z-index: 2;
@@ -108,17 +89,11 @@
 
     .scene.active {
       display: flex;
-      animation: sceneEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes sceneEnter {
-      from { opacity: 0; transform: translateY(20px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .eyebrow {
       font-size: 0.78rem;
-      letter-spacing: 2.5px;
+      letter-spacing: 2.2px;
       text-transform: uppercase;
       color: var(--gold);
       font-weight: 700;
@@ -151,17 +126,10 @@
       border-radius: 999px;
       background: linear-gradient(135deg, #ff4d8d, #ff8a5b);
       color: #fff;
-      font-family: inherit;
       font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 10px 28px rgba(255, 77, 141, 0.42);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(255, 77, 141, 0.55);
     }
 
     .ghost-btn {
@@ -171,26 +139,20 @@
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--text);
-      font-family: inherit;
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s ease;
     }
 
-    .ghost-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    /* ================= SCENE 1: SVG JOURNEY WITH KHAAI ================= */
+    /* Scene 1: SVG Journey */
     .journey-card {
       position: relative;
       width: 100%;
       margin-top: 16px;
       border-radius: 26px;
-      background: linear-gradient(180deg, rgba(16, 22, 50, 0.82) 0%, rgba(7, 9, 20, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(16, 22, 50, 0.88) 0%, rgba(7, 9, 20, 0.95) 100%);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       padding: 14px 10px 10px;
       overflow: hidden;
     }
@@ -215,21 +177,11 @@
       display: block;
     }
 
-    .portal-glow {
-      animation: portalPulse 2.4s ease-in-out infinite;
-      transform-origin: 200px 44px;
-    }
-
-    @keyframes portalPulse {
-      0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 209, 102, 0.65)); opacity: 0.95; }
-      50% { filter: drop-shadow(0 0 24px rgba(255, 77, 141, 0.95)); opacity: 1; }
-    }
-
     .char-node {
       transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* ================= SCENE 2: REVEAL ================= */
+    /* Scene 2: Reveal */
     .reveal-year {
       font-size: 4rem;
       font-weight: 800;
@@ -237,16 +189,14 @@
       background: linear-gradient(90deg, #ffd166, #ff4d8d, #64dfdf);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 28px rgba(255, 77, 141, 0.45));
       margin: 6px 0;
     }
 
-    /* ================= SCENE 3: POLAROID CAROUSEL ================= */
+    /* Scene 3: Polaroid Carousel */
     .polaroid-wrap {
       width: 100%;
       max-width: 340px;
       margin-top: 18px;
-      perspective: 1000px;
     }
 
     .polaroid {
@@ -256,11 +206,6 @@
       border-radius: 10px;
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.62);
       transform: rotate(-1.5deg);
-      transition: transform 0.35s ease;
-    }
-
-    .polaroid:hover {
-      transform: rotate(0deg) scale(1.01);
     }
 
     .photo-frame {
@@ -282,9 +227,9 @@
     }
 
     .polaroid-caption {
-      font-family: 'Caveat', cursive;
-      font-size: 1.55rem;
+      font-size: 1.25rem;
       font-weight: 700;
+      font-style: italic;
       color: #1f2438;
       margin-top: 10px;
     }
@@ -304,13 +249,11 @@
       background: rgba(255, 255, 255, 0.25);
       border: none;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
 
     .dot.active {
       width: 22px;
       background: var(--pink);
-      box-shadow: 0 0 10px var(--pink);
     }
 
     .nav-row {
@@ -319,7 +262,7 @@
       margin-top: 12px;
     }
 
-    /* ================= SCENE 4: 3D ENVELOPE LETTER ================= */
+    /* Scene 4: Envelope Letter */
     .envelope-stage {
       position: relative;
       width: 100%;
@@ -341,11 +284,6 @@
       justify-content: center;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.25s ease;
-    }
-
-    .envelope-closed:hover {
-      transform: translateY(-4px);
     }
 
     .env-flap {
@@ -371,12 +309,6 @@
       color: #fff;
       box-shadow: 0 0 26px rgba(255, 77, 141, 0.7);
       z-index: 2;
-      animation: sealBeat 1.6s infinite ease-in-out;
-    }
-
-    @keyframes sealBeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
     }
 
     .env-hint {
@@ -395,21 +327,15 @@
       padding: 26px 22px;
       text-align: left;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-      animation: paperOpen 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .letter-paper.open {
       display: block;
     }
 
-    @keyframes paperOpen {
-      from { opacity: 0; transform: translateY(24px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
     .letter-paper h3 {
-      font-family: 'Caveat', cursive;
-      font-size: 1.9rem;
+      font-size: 1.45rem;
+      font-style: italic;
       color: #d6336c;
       margin-bottom: 10px;
     }
@@ -421,15 +347,15 @@
     }
 
     .letter-sign {
-      font-family: 'Caveat', cursive;
-      font-size: 1.7rem;
+      font-size: 1.3rem;
+      font-style: italic;
       font-weight: 700;
       color: #181c2e;
       text-align: right;
       margin-top: 8px;
     }
 
-    /* ================= SCENE 5: PARTICLE HEART ================= */
+    /* Scene 5: Particle Heart */
     #heartCanvas {
       width: 310px;
       height: 290px;
@@ -438,24 +364,24 @@
     }
 
     .finale-names {
-      font-family: 'Caveat', cursive;
-      font-size: 2rem;
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 700;
       color: var(--gold);
-      margin-top: 2px;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
   <canvas id="bgCanvas"></canvas>
 
-  <!-- Background Music (exact uploaded filename) -->
   <audio id="bgMusic" src="WhatsApp%20Audio%202026-12-31%20at%209.33.55%20PM.mpeg" loop preload="auto"></audio>
   <button class="music-pill" id="musicBtn" type="button">
     <span class="music-dot"></span>
     <span id="musicLabel">Play Music</span>
   </button>
 
-  <!-- SCENE 1: JOURNEY TO 2027 WITH TWO KHAAI PITS -->
+  <!-- SCENE 1 -->
   <section class="scene active" id="scene1">
     <div class="eyebrow">A Special Gift</div>
     <h2>The Journey to 2027</h2>
@@ -483,41 +409,34 @@
           </radialGradient>
         </defs>
 
-        <!-- Glowing 2027 Portal -->
-        <g class="portal-glow">
+        <g>
           <circle cx="200" cy="44" r="40" fill="url(#portalBg)" />
           <ellipse cx="200" cy="44" rx="44" ry="20" fill="#121735" stroke="#ffd166" stroke-width="2.5" />
           <text x="200" y="50" text-anchor="middle" fill="#ffd166" font-size="18" font-weight="800" letter-spacing="1.5">2027</text>
         </g>
 
-        <!-- Curved Road leading to 2027 -->
         <path d="M200 66 C 145 110, 260 150, 200 205 C 155 245, 200 280, 200 320"
               stroke="url(#roadGrad)" stroke-width="20" stroke-linecap="round" opacity="0.28" />
         <path d="M200 66 C 145 110, 260 150, 200 205 C 155 245, 200 280, 200 320"
               stroke="url(#roadGrad)" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" />
 
-        <!-- Bottom Horizontal Ground Path -->
         <line x1="28" y1="322" x2="372" y2="322" stroke="#364173" stroke-width="10" stroke-linecap="round" />
 
-        <!-- BACK KHAAI (behind ME) -->
         <g transform="translate(88, 322)">
           <ellipse cx="0" cy="10" rx="34" ry="18" fill="url(#pitGrad)" stroke="#ff4d8d" stroke-width="1.5" />
           <text x="0" y="14" text-anchor="middle" fill="#ff9ab8" font-size="10" font-weight="800" letter-spacing="1">KHAAI</text>
         </g>
 
-        <!-- FRONT KHAAI (in front of ME) -->
         <g transform="translate(242, 322)">
           <ellipse cx="0" cy="10" rx="34" ry="18" fill="url(#pitGrad)" stroke="#ff4d8d" stroke-width="1.5" />
           <text x="0" y="14" text-anchor="middle" fill="#ff9ab8" font-size="10" font-weight="800" letter-spacing="1">KHAAI</text>
         </g>
 
-        <!-- ME (Billuu) Badge -->
         <g id="meNode" class="char-node" transform="translate(165, 294)">
           <rect x="-38" y="-16" width="76" height="30" rx="15" fill="#ff4d8d" stroke="#fff" stroke-width="1.5" />
           <text x="0" y="3" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">ME (Billuu)</text>
         </g>
 
-        <!-- YOU (Barkuu) Badge -->
         <g id="youNode" class="char-node" transform="translate(328, 294)">
           <rect x="-42" y="-16" width="84" height="30" rx="15" fill="#ffd166" stroke="#fff" stroke-width="1.5" />
           <text x="0" y="3" text-anchor="middle" fill="#181c2e" font-size="10.5" font-weight="800">YOU (Barkuu)</text>
@@ -528,7 +447,7 @@
     <button class="cta-btn" id="journeyBtn" type="button">Barkuu ko ME ke paas bhejo &rarr;</button>
   </section>
 
-  <!-- SCENE 2: HAPPY NEW YEAR REVEAL -->
+  <!-- SCENE 2 -->
   <section class="scene" id="scene2">
     <div class="eyebrow">KHAAI Paar Ho Gayi!</div>
     <h2>Happy New Year</h2>
@@ -537,7 +456,7 @@
     <button class="cta-btn" id="toMemoriesBtn" type="button">See our memories &rarr;</button>
   </section>
 
-  <!-- SCENE 3: 10 MEMORIES POLAROID CAROUSEL -->
+  <!-- SCENE 3 -->
   <section class="scene" id="scene3">
     <div class="eyebrow">Cute Memories</div>
     <h2>Moments With You</h2>
@@ -559,7 +478,7 @@
     <button class="cta-btn" id="toLetterBtn" type="button">A letter for you &rarr;</button>
   </section>
 
-  <!-- SCENE 4: LETTER FOR BARKUU -->
+  <!-- SCENE 4 -->
   <section class="scene" id="scene4">
     <div class="eyebrow">Just For You</div>
     <h2>A Letter for Barkuu</h2>
@@ -586,7 +505,7 @@
     <button class="cta-btn" id="toFinaleBtn" type="button">One last thing &rarr;</button>
   </section>
 
-  <!-- SCENE 5: PARTICLE HEART FINALE -->
+  <!-- SCENE 5 -->
   <section class="scene" id="scene5">
     <div class="eyebrow">Forever &amp; Always</div>
     <h2>Happy New Year 2027</h2>
@@ -596,7 +515,6 @@
   </section>
 
   <script>
-    // ====== Background Starfield + Fireworks Canvas ======
     const bgCanvas = document.getElementById('bgCanvas');
     const bgCtx = bgCanvas.getContext('2d');
     let W, H;
@@ -678,7 +596,6 @@
     }
     renderBg();
 
-    // ====== Background Music ======
     const bgMusic = document.getElementById('bgMusic');
     const musicBtn = document.getElementById('musicBtn');
     const musicLabel = document.getElementById('musicLabel');
@@ -693,9 +610,8 @@
     }
 
     musicBtn.addEventListener('click', () => {
-      if (!musicOn) {
-        playMusic();
-      } else {
+      if (!musicOn) playMusic();
+      else {
         bgMusic.pause();
         musicOn = false;
         musicBtn.classList.remove('playing');
@@ -703,7 +619,6 @@
       }
     });
 
-    // ====== Scene Navigation ======
     const scenes = document.querySelectorAll('.scene');
     function goToScene(id) {
       scenes.forEach(s => s.classList.remove('active'));
@@ -712,7 +627,6 @@
       if (id === 'scene2') launchFirework();
     }
 
-    // ====== Scene 1: Animated Journey (KHAAI Jump -> 2027 Portal) ======
     const meNode = document.getElementById('meNode');
     const youNode = document.getElementById('youNode');
     const statusText = document.getElementById('statusText');
@@ -745,7 +659,6 @@
       renderPhoto();
     });
 
-    // ====== Scene 3: 10 Exact Uploaded Photos ======
     const photos = [
       { src: 'IMG-20251009-WA0087.jpg', caption: 'Memory #1' },
       { src: 'IMG-20260912-WA0146~2.jpg', caption: 'Memory #2' },
@@ -795,7 +708,6 @@
 
     document.getElementById('toLetterBtn').addEventListener('click', () => goToScene('scene4'));
 
-    // ====== Scene 4: Envelope ======
     const envelopeClosed = document.getElementById('envelopeClosed');
     const letterPaper = document.getElementById('letterPaper');
     envelopeClosed.addEventListener('click', () => {
@@ -808,7 +720,6 @@
       startHeart();
     });
 
-    // ====== Scene 5: Pulsing Particle Heart ======
     let heartRunning = false;
     function startHeart() {
       if (heartRunning) return;
