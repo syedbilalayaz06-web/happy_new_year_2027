@@ -64,28 +64,41 @@
       justify-content: center;
       z-index: 10;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transform: scale(1.03);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.45s ease;
       padding: 1rem;
     }
 
     .scene.active {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
-      transform: scale(1);
+      z-index: 20;
     }
 
-    /* Glowing Buttons */
+    /* Glowing Buttons with clean full hit-box */
+    .btn-primary,
+    .btn-gold {
+      position: relative;
+      z-index: 30;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, #ff5ca8, #9b5de5);
       border: 1px solid rgba(255, 255, 255, 0.28);
       box-shadow: 0 0 24px rgba(255, 92, 168, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px) scale(1.02);
+      transform: translateY(-2px);
       box-shadow: 0 0 34px rgba(255, 92, 168, 0.72);
     }
 
@@ -98,11 +111,11 @@
       color: #1a0d2b;
       border: 1px solid rgba(255, 255, 255, 0.45);
       box-shadow: 0 0 24px rgba(255, 209, 102, 0.5);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .btn-gold:hover {
-      transform: translateY(-2px) scale(1.03);
+      transform: translateY(-2px);
       box-shadow: 0 0 34px rgba(255, 209, 102, 0.75);
     }
 
@@ -122,6 +135,7 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
       transition: all 0.25s ease;
+      cursor: pointer;
     }
 
     #music-pill.playing {
@@ -304,7 +318,7 @@
     .letter-overlay {
       position: fixed;
       inset: 0;
-      z-index: 40;
+      z-index: 60;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -312,12 +326,14 @@
       background: rgba(7, 4, 16, 0.74);
       backdrop-filter: blur(8px);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.5s ease;
+      transition: opacity 0.45s ease;
     }
 
     .letter-overlay.show {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -331,12 +347,12 @@
       border-radius: 20px;
       padding: 26px 22px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(255, 209, 102, 0.45);
-      transform: translateY(26px) scale(0.95);
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .letter-overlay.show .parchment {
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
     }
 
     #heart-canvas {
@@ -489,7 +505,7 @@
       </div>
 
       <div class="text-center pb-2">
-        <button id="start-journey-btn" type="button" class="btn-primary rounded-full px-8 py-3.5 text-sm sm:text-base font-semibold text-white flex items-center gap-2 mx-auto">
+        <button id="start-journey-btn" type="button" class="btn-primary rounded-full px-8 py-3.5 text-sm sm:text-base font-semibold text-white mx-auto">
           <span>Start Our Journey</span>
           <span>✨</span>
         </button>
@@ -533,7 +549,7 @@
       </div>
 
       <div class="w-full flex items-center justify-center gap-2">
-        <button id="prev-slide" type="button" class="shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-lg transition" aria-label="Previous photo">
+        <button id="prev-slide" type="button" class="shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-lg transition cursor-pointer" aria-label="Previous photo">
           ‹
         </button>
 
@@ -541,7 +557,7 @@
           <div id="carousel-track" class="carousel-track"></div>
         </div>
 
-        <button id="next-slide" type="button" class="shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-lg transition" aria-label="Next photo">
+        <button id="next-slide" type="button" class="shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-lg transition cursor-pointer" aria-label="Next photo">
           ›
         </button>
       </div>
@@ -587,10 +603,13 @@
 
         <div class="font-hand text-2xl leading-relaxed space-y-4 text-[#261b30]">
           <p>
-            Thank you for every laugh that came out of nowhere, for your patience on difficult days, and for always being there when there was a <span class="font-bold text-rose-600">khaai</span> on either side.
+            Thank you for every laugh that came out of nowhere, for your patience on difficult days, and for always being there.
           </p>
           <p>
-            Because you came over and helped me jump across, we made it together onto the glowing path to 2027.
+            Barkuu, that khaai you saw at the start, that is what my life truly feels like. I need you by my side. You are the one who can set me free from it and lead me towards happiness, so that I can finally do something, for us, and for myself.
+          </p>
+          <p>
+            From 2027 onwards, I want to walk beside you in a way that from now on, we turn every little moment into a memory worth remembering, together.
           </p>
           <p>
             May 2027 bring you endless joy, peace, health, and every dream your heart holds. Always cheering for you!
@@ -602,7 +621,7 @@
         </div>
 
         <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button id="close-letter-btn" type="button" class="rounded-full px-5 py-2 text-xs font-medium text-purple-900 border border-purple-300 hover:bg-purple-100 transition">
+          <button id="close-letter-btn" type="button" class="rounded-full px-5 py-2 text-xs font-medium text-purple-900 border border-purple-300 hover:bg-purple-100 transition cursor-pointer">
             Close Letter
           </button>
           <button id="to-scene-5" type="button" class="btn-primary rounded-full px-6 py-2.5 text-sm font-semibold text-white">
@@ -626,7 +645,7 @@
       <p class="text-base sm:text-lg text-pink-200 font-medium tracking-wide mb-6">
         Billuu &amp; Barkuu ♡
       </p>
-      <button id="watch-again-btn" type="button" class="btn-gold pointer-events-auto rounded-full px-7 py-3 text-sm sm:text-base font-bold flex items-center gap-2">
+      <button id="watch-again-btn" type="button" class="btn-gold pointer-events-auto rounded-full px-7 py-3 text-sm sm:text-base font-bold mx-auto">
         <span>Watch Again</span>
         <span>↻</span>
       </button>
@@ -1014,7 +1033,7 @@
 
         const dot = document.createElement('button');
         dot.type = 'button';
-        dot.className = 'w-2 h-2 rounded-full transition-all duration-300 bg-white/30';
+        dot.className = 'w-2 h-2 rounded-full transition-all duration-300 bg-white/30 cursor-pointer';
         dot.setAttribute('aria-label', `Go to photo ${i + 1}`);
         dot.addEventListener('click', () => goToSlide(i));
         dotsEl.appendChild(dot);
@@ -1030,9 +1049,9 @@
 
       Array.from(dotsEl.children).forEach((d, idx) => {
         if (idx === activeSlide) {
-          d.className = 'w-5 h-2 rounded-full transition-all duration-300 bg-amber-300';
+          d.className = 'w-5 h-2 rounded-full transition-all duration-300 bg-amber-300 cursor-pointer';
         } else {
-          d.className = 'w-2 h-2 rounded-full transition-all duration-300 bg-white/30';
+          d.className = 'w-2 h-2 rounded-full transition-all duration-300 bg-white/30 cursor-pointer';
         }
       });
     }
@@ -1080,7 +1099,7 @@
       envelopeStage.classList.add('open');
       setTimeout(() => {
         letterOverlay.classList.add('show');
-      }, 420);
+      }, 360);
     }
 
     envelopeStage.addEventListener('click', (e) => {
