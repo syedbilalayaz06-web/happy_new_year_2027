@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — Billuu &amp; Barkuu</title>
+  <style>
+    :root {
+      --bg-dark: #070913;
+      --bg-card: #12172b;
+      --accent: #ff4d79;
+      --accent-soft: rgba(255, 77, 121, 0.25);
+      --gold: #ffd166;
+      --text: #f8f9ff;
+      --muted: #a6b0d0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #151b38 0%, var(--bg-dark) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Starfield */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    /* Music toggle button */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 50;
+      background: rgba(18, 23, 43, 0.85);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .scene {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .scene.active {
+      display: flex;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2 {
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    .btn {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #ff4d79, #ff7b54);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--accent-soft);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Scene 1: Path with KHAAI pits */
+    .path-stage {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      margin-top: 16px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #0d1326 0%, #121a33 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .portal-2027 {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.22), rgba(255, 77, 121, 0.28));
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 0 24px rgba(255, 209, 102, 0.35);
+    }
+
+    .road-track {
+      position: absolute;
+      bottom: 56px;
+      left: 6%;
+      right: 6%;
+      height: 14px;
+      background: #283254;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .khaai {
+      position: absolute;
+      top: -12px;
+      width: 68px;
+      height: 38px;
+      background: radial-gradient(circle at center, #030408 35%, #190914 80%, #ff4d79 100%);
+      border-radius: 0 0 28px 28px;
+      border: 1px solid rgba(255, 77, 121, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ff9ab3;
+      box-shadow: inset 0 6px 12px #000;
+    }
+
+    .khaai.back {
+      left: 8%;
+    }
+
+    .khaai.front {
+      left: 50%;
+    }
+
+    .badge-char {
+      position: absolute;
+      bottom: 72px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.9s ease;
+      user-select: none;
+    }
+
+    .badge-me {
+      left: 32%;
+      background: #ff4d79;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(255, 77, 121, 0.5);
+    }
+
+    .badge-you {
+      right: 6%;
+      background: var(--gold);
+      color: #161822;
+      box-shadow: 0 4px 16px rgba(255, 209, 102, 0.45);
+    }
+
+    .status-note {
+      position: absolute;
+      top: 76px;
+      left: 14px;
+      right: 14px;
+      font-size: 0.88rem;
+      color: #dce3ff;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    /* Scene 2: Reveal */
+    .big-year {
+      font-size: 2.6rem;
+      background: linear-gradient(90deg, #ffd166, #ff4d79, #9b8cff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 8px;
+    }
+
+    /* Scene 3: Carousel (10 Photos + 1 Video) */
+    .polaroid {
+      width: 100%;
+      max-width: 360px;
+      background: #fff;
+      color: #1b1e2b;
+      padding: 12px 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      margin-top: 18px;
+    }
+
+    .media-box {
+      width: 100%;
+      height: 290px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #141829;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .media-box img,
+    .media-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fallback-msg {
+      color: #cbd5f5;
+      font-size: 0.85rem;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .caption {
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .counter {
+      font-size: 0.78rem;
+      color: #64708a;
+      margin-top: 4px;
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* Scene 4: Envelope Letter */
+    .envelope {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 16px;
+      text-align: left;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .seal-btn {
+      width: 100%;
+      background: rgba(255, 77, 121, 0.15);
+      border: 1px dashed var(--accent);
+      color: #ffd6e0;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .letter-body {
+      display: none;
+      margin-top: 16px;
+      line-height: 1.65;
+      font-size: 0.95rem;
+      color: #eef2ff;
+    }
+
+    .letter-body.open {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    /* Scene 5: Particle Heart Finale */
+    canvas#heartCanvas {
+      width: 300px;
+      height: 280px;
+      max-width: 100%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <!-- Background Music (apni video ki audio file ko bg-music.mp3 naam se root mein rakhein) -->
+  <audio id="bgMusic" src="bg-music.mp3" loop preload="auto"></audio>
+  <button class="music-btn" id="musicToggle" type="button">Play Music</button>
+
+  <!-- SCENE 1: PATH WITH KHAAI -->
+  <section class="scene active" id="scene1">
+    <h2>The Journey to 2027</h2>
+    <p class="subtitle">Aage aur peeche dono taraf KHAAI — dekho kya hota hai</p>
+
+    <div class="path-stage">
+      <div class="portal-2027">2027</div>
+      <div class="status-note" id="pathStatus">
+        ME (Billuu) ke aage aur peeche dono KHAAI hain...
+      </div>
+
+      <div class="badge-char badge-me" id="badgeMe">ME (Billuu)</div>
+      <div class="badge-char badge-you" id="badgeYou">YOU (Barkuu)</div>
+
+      <div class="road-track">
+        <div class="khaai back">KHAAI</div>
+        <div class="khaai front">KHAAI</div>
+      </div>
+    </div>
+
+    <button class="btn" id="stepPathBtn" type="button">YOU ko ME ke paas bhejo</button>
+  </section>
+
+  <!-- SCENE 2: NEW YEAR REVEAL -->
+  <section class="scene" id="scene2">
+    <p class="subtitle">KHAAI paar karke manzil mil gayi</p>
+    <h1 class="big-year">Happy New Year 2027!</h1>
+    <p class="subtitle">From <strong>Billuu</strong> to <strong>Barkuu</strong></p>
+    <button class="btn" id="toMemoriesBtn" type="button">See our memories &rarr;</button>
+  </section>
+
+  <!-- SCENE 3: 10 PICTURES + 1 VIDEO -->
+  <section class="scene" id="scene3">
+    <h2>Our Memories</h2>
+    <p class="subtitle">10 pictures aur 1 special video</p>
+
+    <div class="polaroid">
+      <div class="media-box" id="mediaBox"></div>
+      <div class="caption" id="mediaCaption"></div>
+      <div class="counter" id="mediaCounter"></div>
+    </div>
+
+    <div class="carousel-controls">
+      <button class="btn secondary" id="prevBtn" type="button">&larr; Prev</button>
+      <button class="btn" id="nextBtn" type="button">Next &rarr;</button>
+    </div>
+
+    <button class="btn secondary" id="toLetterBtn" type="button">Read the letter &rarr;</button>
+  </section>
+
+  <!-- SCENE 4: LETTER -->
+  <section class="scene" id="scene4">
+    <h2>A Letter for Barkuu</h2>
+    <div class="envelope">
+      <button class="seal-btn" id="openLetterBtn" type="button">
+        Tap to open envelope from Billuu
+      </button>
+      <div class="letter-body" id="letterBody">
+        <p>Dear Barkuu,</p><br />
+        <p>
+          Raaste mein aage aur peeche dono taraf KHAAI thi, lekin jab tum saath aaye toh har mushkil aasaan lagne lagi aur hum 2027 ki taraf barh gaye.
+        </p><br />
+        <p>
+          Naya saal tumhare liye bohot sari khushiyan, sukoon aur kamyabiyan le kar aaye. Happy New Year 2027!
+        </p><br />
+        <p><strong>— Billuu</strong></p>
+      </div>
+    </div>
+    <button class="btn" id="toFinaleBtn" type="button">One last thing &rarr;</button>
+  </section>
+
+  <!-- SCENE 5: PARTICLE HEART FINALE -->
+  <section class="scene" id="scene5">
+    <h2>Happy New Year 2027</h2>
+    <p class="subtitle">Billuu &amp; Barkuu</p>
+    <canvas id="heartCanvas" width="300" height="280"></canvas>
+    <button class="btn secondary" id="watchAgainBtn" type="button">Watch again</button>
+  </section>
+
+  <script>
+    // Stars
+    const starsEl = document.getElementById("stars");
+    for (let i = 0; i < 65; i++) {
+      const s = document.createElement("div");
+      s.className = "star";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.animationDelay = (Math.random() * 3).toFixed(2) + "s";
+      starsEl.appendChild(s);
+    }
+
+    // Music
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    let isPlaying = false;
+
+    function tryPlayMusic() {
+      if (!isPlaying) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicToggle.textContent = "Pause Music";
+        }).catch(() => {});
+      }
+    }
+
+    musicToggle.addEventListener("click", () => {
+      if (!isPlaying) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicToggle.textContent = "Pause Music";
+        }).catch(() => {
+          alert("bg-music.mp3 file repo ke root folder mein add karein.");
+        });
+      } else {
+        bgMusic.pause();
+        isPlaying = false;
+        musicToggle.textContent = "Play Music";
+      }
+    });
+
+    // Scene switcher
+    const scenes = [...document.querySelectorAll(".scene")];
+    function showScene(id) {
+      scenes.forEach(sc => sc.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    // Scene 1: Step-by-step KHAAI + Jump animation
+    const badgeMe = document.getElementById("badgeMe");
+    const badgeYou = document.getElementById("badgeYou");
+    const pathStatus = document.getElementById("pathStatus");
+    const stepPathBtn = document.getElementById("stepPathBtn");
+    let pathStep = 0;
+
+    stepPathBtn.addEventListener("click", () => {
+      tryPlayMusic();
+      if (pathStep === 0) {
+        // YOU comes to ME
+        badgeYou.style.transform = "translateX(-155px)";
+        pathStatus.textContent = "YOU (Barkuu) chal kar ME (Billuu) ke paas aaya...";
+        stepPathBtn.textContent = "KHAAI ke upar se jump karwao";
+        pathStep = 1;
+      } else if (pathStep === 1) {
+        // Both jump across front KHAAI and move toward 2027
+        badgeMe.style.bottom = "145px";
+        badgeYou.style.bottom = "145px";
+        badgeMe.style.transform = "translateX(120px)";
+        badgeYou.style.transform = "translateX(-95px)";
+        pathStatus.textContent = "Dono ne mil kar KHAAI jump ki aur 2027 ki taraf barhe!";
+        stepPathBtn.textContent = "2027 Reveal dekho →";
+        pathStep = 2;
+
+        setTimeout(() => {
+          badgeMe.style.bottom = "72px";
+          badgeYou.style.bottom = "72px";
+        }, 450);
+      } else {
+        showScene("scene2");
+      }
+    });
+
+    document.getElementById("toMemoriesBtn").addEventListener("click", () => {
+      tryPlayMusic();
+      showScene("scene3");
+      renderMedia();
+    });
+
+    // Scene 3: 10 Photos + 1 Video
+    const items = [
+      { type: "image", src: "photos/pic1.jpg", caption: "Memory 1" },
+      { type: "image", src: "photos/pic2.jpg", caption: "Memory 2" },
+      { type: "image", src: "photos/pic3.jpg", caption: "Memory 3" },
+      { type: "image", src: "photos/pic4.jpg", caption: "Memory 4" },
+      { type: "image", src: "photos/pic5.jpg", caption: "Memory 5" },
+      { type: "image", src: "photos/pic6.jpg", caption: "Memory 6" },
+      { type: "image", src: "photos/pic7.jpg", caption: "Memory 7" },
+      { type: "image", src: "photos/pic8.jpg", caption: "Memory 8" },
+      { type: "image", src: "photos/pic9.jpg", caption: "Memory 9" },
+      { type: "image", src: "photos/pic10.jpg", caption: "Memory 10" },
+      { type: "video", src: "photos/video1.mp4", caption: "Special Video Memory" }
+    ];
+
+    let currentIdx = 0;
+    const mediaBox = document.getElementById("mediaBox");
+    const mediaCaption = document.getElementById("mediaCaption");
+    const mediaCounter = document.getElementById("mediaCounter");
+
+    function renderMedia() {
+      const item = items[currentIdx];
+      mediaBox.innerHTML = "";
+      mediaCaption.textContent = item.caption;
+      mediaCounter.textContent = `${currentIdx + 1} / ${items.length}`;
+
+      if (item.type === "image") {
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.caption;
+        img.onerror = () => {
+          mediaBox.innerHTML = `<div class="fallback-msg">File <strong>${item.src}</strong> abhi upload nahi hui ya naam different hai.</div>`;
+        };
+        mediaBox.appendChild(img);
+      } else {
+        const vid = document.createElement("video");
+        vid.src = item.src;
+        vid.controls = true;
+        vid.playsInline = true;
+        vid.onerror = () => {
+          mediaBox.innerHTML = `<div class="fallback-msg">Video <strong>${item.src}</strong> abhi upload nahi hui ya naam different hai.</div>`;
+        };
+        mediaBox.appendChild(vid);
+      }
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      currentIdx = (currentIdx - 1 + items.length) % items.length;
+      renderMedia();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentIdx = (currentIdx + 1) % items.length;
+      renderMedia();
+    });
+
+    document.getElementById("toLetterBtn").addEventListener("click", () => showScene("scene4"));
+
+    // Scene 4: Letter
+    const openLetterBtn = document.getElementById("openLetterBtn");
+    const letterBody = document.getElementById("letterBody");
+    openLetterBtn.addEventListener("click", () => {
+      letterBody.classList.add("open");
+      openLetterBtn.style.display = "none";
+    });
+
+    document.getElementById("toFinaleBtn").addEventListener("click", () => {
+      showScene("scene5");
+      startHeartParticles();
+    });
+
+    // Scene 5: Particle Heart
+    let heartStarted = false;
+    function startHeartParticles() {
+      if (heartStarted) return;
+      heartStarted = true;
+
+      const canvas = document.getElementById("heartCanvas");
+      const ctx = canvas.getContext("2d");
+      const particles = [];
+      const count = 220;
+
+      for (let i = 0; i < count; i++) {
+        const t = (Math.PI * 2 * i) / count;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        particles.push({
+          tx: canvas.width / 2 + hx * 7.2,
+          ty: canvas.height / 2 + hy * 7.2 - 8,
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.2 + 1.5,
+          color: i % 2 === 0 ? "#ff4d79" : "#ffd166"
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const pulse = 1 + Math.sin(Date.now() * 0.004) * 0.04;
+
+        particles.forEach(p => {
+          const destX = canvas.width / 2 + (p.tx - canvas.width / 2) * pulse;
+          const destY = canvas.height / 2 + (p.ty - canvas.height / 2) * pulse;
+          p.x += (destX - p.x) * 0.07;
+          p.y += (destY - p.y) * 0.07;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        });
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    document.getElementById("watchAgainBtn").addEventListener("click", () => {
+      pathStep = 0;
+      badgeMe.style.bottom = "72px";
+      badgeMe.style.transform = "translateX(0)";
+      badgeYou.style.bottom = "72px";
+      badgeYou.style.transform = "translateX(0)";
+      pathStatus.textContent = "ME (Billuu) ke aage aur peeche dono KHAAI hain...";
+      stepPathBtn.textContent = "YOU ko ME ke paas bhejo";
+      currentIdx = 0;
+      letterBody.classList.remove("open");
+      openLetterBtn.style.display = "block";
+      showScene("scene1");
+    });
+  </script>
+</body>
+</html>
