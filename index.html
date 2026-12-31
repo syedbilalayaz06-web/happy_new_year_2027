@@ -635,16 +635,16 @@
 
   <script>
     /* =========================================================
-       1. ALL 10 PHOTOS (EXACT UPLOADED FILENAMES)
+       1. ALL 10 PHOTOS (EXACT GITHUB UPLOADED FILENAMES)
        ========================================================= */
     const PHOTOS = [
       { src: 'IMG-20251009-WA0087.jpg', caption: 'Memory #1 • Together ✨', palette: ['#ff5ca8', '#3b1d6e'] },
       { src: 'IMG-20260912-WA0146~2.jpg', caption: 'Memory #2 • Golden smiles 🌸', palette: ['#ffd166', '#2b1b54'] },
-      { src: 'PXL_20250106_061319995.PORTRAIT~2.jpg', caption: 'Memory #3 • View from above 🌄', palette: ['#4deeea', '#1a2456'] },
+      { src: 'PXL_20241228_171416167.MP~2.jpg', caption: 'Memory #3 • View from above 🌄', palette: ['#4deeea', '#1a2456'] },
       { src: 'Snapchat-683244356.jpg', caption: 'Memory #4 • Playful moments 🤭', palette: ['#ff758f', '#4a1c40'] },
       { src: 'Snapchat-779923013.jpg', caption: 'Memory #5 • By the waterfall 💧', palette: ['#64dfdf', '#182848'] },
       { src: 'Snapchat-1373307765.jpg', caption: 'Memory #6 • Cafe days ☕', palette: ['#f9c74f', '#2d1e4f'] },
-      { src: 'WhatsApp Image 2026-12-31 at 9.14.58 PM (1).jpeg', caption: 'Memory #7 • Silly laughs 😂♡', palette: ['#43aa8b', '#192a51'] },
+      { src: 'Snapchat-1851045193.jpg', caption: 'Memory #7 • Silly laughs 😂♡', palette: ['#43aa8b', '#192a51'] },
       { src: 'WhatsApp Image 2026-12-31 at 9.14.58 PM (2).jpeg', caption: 'Memory #8 • Always by my side ✌️', palette: ['#4deeea', '#24184a'] },
       { src: 'WhatsApp Image 2026-12-31 at 9.14.59 PM (2).jpeg', caption: 'Memory #9 • Mirror memories ✨', palette: ['#c77dff', '#1e123b'] },
       { src: 'WhatsApp Image 2026-12-31 at 9.14.59 PM.jpeg', caption: 'Memory #10 • Billuu & Barkuu 💖', palette: ['#ff5ca8', '#1f143d'] }
@@ -908,8 +908,17 @@
       journeyAnimId = requestAnimationFrame(step);
     }
 
-    startJourneyBtn.addEventListener('click', startJourneyAnimation);
-    document.getElementById('to-scene-3').addEventListener('click', () => showScene(3));
+    startJourneyBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      startJourneyAnimation();
+    });
+
+    document.getElementById('to-scene-3').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      showScene(3);
+    });
 
     /* =========================================================
        6. SCENE 3: 10 PHOTO POLAROID CAROUSEL + CANVAS FALLBACK
@@ -1028,8 +1037,17 @@
       });
     }
 
-    document.getElementById('prev-slide').addEventListener('click', () => goToSlide(activeSlide - 1));
-    document.getElementById('next-slide').addEventListener('click', () => goToSlide(activeSlide + 1));
+    document.getElementById('prev-slide').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      goToSlide(activeSlide - 1);
+    });
+
+    document.getElementById('next-slide').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      goToSlide(activeSlide + 1);
+    });
 
     const viewportEl = document.getElementById('carousel-viewport');
     let swipeStartX = 0;
@@ -1045,7 +1063,12 @@
     }, { passive: true });
 
     buildPhotoCarousel();
-    document.getElementById('to-scene-4').addEventListener('click', () => showScene(4));
+
+    document.getElementById('to-scene-4').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      showScene(4);
+    });
 
     /* =========================================================
        7. SCENE 4: ENVELOPE LETTER
@@ -1060,17 +1083,26 @@
       }, 420);
     }
 
-    envelopeStage.addEventListener('click', openEnvelopeLetter);
+    envelopeStage.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openEnvelopeLetter();
+    });
+
     envelopeStage.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') openEnvelopeLetter();
     });
 
-    document.getElementById('close-letter-btn').addEventListener('click', () => {
+    document.getElementById('close-letter-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       letterOverlay.classList.remove('show');
       setTimeout(() => envelopeStage.classList.remove('open'), 240);
     });
 
-    document.getElementById('to-scene-5').addEventListener('click', () => {
+    document.getElementById('to-scene-5').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       letterOverlay.classList.remove('show');
       showScene(5);
     });
@@ -1153,7 +1185,9 @@
       }
     }
 
-    document.getElementById('watch-again-btn').addEventListener('click', () => {
+    document.getElementById('watch-again-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       envelopeStage.classList.remove('open');
       letterOverlay.classList.remove('show');
       goToSlide(0);
@@ -1162,4 +1196,4 @@
     });
   </script>
 </body>
-</html>   
+</html>
