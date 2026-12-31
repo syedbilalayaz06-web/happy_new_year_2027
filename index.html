@@ -2,38 +2,48 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year 2027 — Billuu &amp; Barkuu</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 • Billuu &amp; Barkuu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg-1: #050711;
-      --bg-2: #0d122b;
-      --pink: #ff4d8d;
+      --bg-deep: #070512;
+      --bg-mid: #130b29;
+      --pink: #ff5ca8;
       --gold: #ffd166;
-      --cyan: #64dfdf;
-      --text: #f8f9ff;
-      --muted: #9aa5c8;
+      --cyan: #4deeea;
     }
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 18%, #1d113d 0%, #0b0618 65%, #05030b 100%);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
     }
 
-    body {
-      background: radial-gradient(circle at 50% 0%, #182047 0%, var(--bg-2) 48%, var(--bg-1) 100%);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .font-script {
+      font-family: 'Pacifico', cursive;
     }
 
-    #bgCanvas {
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Fullscreen Starry & Fireworks Canvas */
+    #sky-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -42,736 +52,1114 @@
       pointer-events: none;
     }
 
-    .music-pill {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 100;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: rgba(13, 18, 43, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    .music-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-    }
-
-    .music-pill.playing .music-dot {
-      background: #38ef7d;
-      box-shadow: 0 0 10px #38ef7d;
-    }
-
+    /* Scene Transitions */
     .scene {
-      position: relative;
-      z-index: 2;
+      position: fixed;
+      inset: 0;
       width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      padding: 64px 18px 36px;
-      display: none;
+      height: 100%;
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 1rem;
     }
 
     .scene.active {
-      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
     }
 
-    .eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 700;
-      margin-bottom: 6px;
+    /* Glowing Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #ff5ca8, #9b5de5);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 0 24px rgba(255, 92, 168, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      line-height: 1.15;
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 34px rgba(255, 92, 168, 0.72);
     }
 
-    h2 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      line-height: 1.2;
+    .btn-primary:active {
+      transform: scale(0.97);
     }
 
-    .sub {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-top: 8px;
-      max-width: 360px;
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd166, #ff9f43);
+      color: #1a0d2b;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 24px rgba(255, 209, 102, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .cta-btn {
-      margin-top: 22px;
-      padding: 13px 26px;
-      border: none;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #ff4d8d, #ff8a5b);
-      color: #fff;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 28px rgba(255, 77, 141, 0.42);
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 34px rgba(255, 209, 102, 0.75);
     }
 
-    .ghost-btn {
-      margin-top: 12px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
+    .glow-gold {
+      color: #ffd166;
+      text-shadow: 0 0 18px rgba(255, 209, 102, 0.65), 0 0 38px rgba(255, 159, 67, 0.35);
     }
 
-    /* Scene 1: SVG Journey */
-    .journey-card {
-      position: relative;
-      width: 100%;
-      margin-top: 16px;
-      border-radius: 26px;
-      background: linear-gradient(180deg, rgba(16, 22, 50, 0.88) 0%, rgba(7, 9, 20, 0.95) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-      padding: 14px 10px 10px;
-      overflow: hidden;
+    /* Music Toggle Pill */
+    #music-pill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background: rgba(18, 12, 38, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+      transition: all 0.25s ease;
     }
 
-    .journey-status {
-      font-size: 0.86rem;
-      color: #e6ecff;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      padding: 9px 14px;
-      border-radius: 14px;
-      margin: 0 8px 6px;
-      min-height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    #music-pill.playing {
+      border-color: rgba(255, 209, 102, 0.65);
+      box-shadow: 0 0 20px rgba(255, 209, 102, 0.35);
     }
 
-    .journey-svg {
-      width: 100%;
-      height: auto;
-      display: block;
+    /* Portal Glow Pulse */
+    @keyframes portalPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 14px rgba(255, 209, 102, 0.75)) drop-shadow(0 0 28px rgba(255, 92, 168, 0.35));
+      }
+      50% {
+        filter: drop-shadow(0 0 24px rgba(255, 209, 102, 1)) drop-shadow(0 0 42px rgba(255, 92, 168, 0.65));
+      }
     }
 
-    .char-node {
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    .portal-glow {
+      animation: portalPulse 2.6s ease-in-out infinite;
     }
 
-    /* Scene 2: Reveal */
-    .reveal-year {
-      font-size: 4rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      background: linear-gradient(90deg, #ffd166, #ff4d8d, #64dfdf);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin: 6px 0;
-    }
-
-    /* Scene 3: Polaroid Carousel */
-    .polaroid-wrap {
+    /* Polaroid Carousel */
+    .carousel-viewport {
       width: 100%;
       max-width: 340px;
-      margin-top: 18px;
-    }
-
-    .polaroid {
-      background: #fdfdfb;
-      color: #181c2e;
-      padding: 12px 12px 20px;
-      border-radius: 10px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.62);
-      transform: rotate(-1.5deg);
-    }
-
-    .photo-frame {
-      width: 100%;
-      height: 310px;
-      border-radius: 6px;
       overflow: hidden;
-      background: #14192d;
+      border-radius: 16px;
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid-slide {
+      min-width: 100%;
+      padding: 6px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .polaroid-card {
+      width: 100%;
+      background: #fffdf9;
+      color: #211530;
+      border-radius: 16px;
+      padding: 12px 12px 18px 12px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.65);
+    }
+
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      max-height: 50vh;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      background: #170e2b;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .photo-frame img {
+    .photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .polaroid-caption {
-      font-size: 1.25rem;
-      font-weight: 700;
-      font-style: italic;
-      color: #1f2438;
-      margin-top: 10px;
-    }
-
-    .dots {
-      display: flex;
-      gap: 7px;
-      margin-top: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25);
-      border: none;
-      cursor: pointer;
-    }
-
-    .dot.active {
-      width: 22px;
-      background: var(--pink);
-    }
-
-    .nav-row {
-      display: flex;
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    /* Scene 4: Envelope Letter */
-    .envelope-stage {
-      position: relative;
+    .photo-box canvas.fallback-art {
       width: 100%;
-      max-width: 390px;
-      margin-top: 22px;
-    }
-
-    .envelope-closed {
-      width: 100%;
-      height: 220px;
-      background: linear-gradient(145deg, #212952, #151b38);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    .env-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 112px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .heart-seal {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #ff4d8d, #ff1e56);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      color: #fff;
-      box-shadow: 0 0 26px rgba(255, 77, 141, 0.7);
-      z-index: 2;
-    }
-
-    .env-hint {
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: var(--gold);
-      font-weight: 600;
-      z-index: 2;
-    }
-
-    .letter-paper {
-      display: none;
-      background: #fffaf3;
-      color: #222638;
-      border-radius: 16px;
-      padding: 26px 22px;
-      text-align: left;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-    }
-
-    .letter-paper.open {
+      height: 100%;
       display: block;
     }
 
-    .letter-paper h3 {
-      font-size: 1.45rem;
-      font-style: italic;
-      color: #d6336c;
-      margin-bottom: 10px;
+    /* Envelope Letter */
+    .envelope-stage {
+      perspective: 1000px;
+      width: 100%;
+      max-width: 350px;
+      height: 235px;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .letter-paper p {
-      font-size: 0.96rem;
-      line-height: 1.65;
-      margin-bottom: 12px;
+    .envelope {
+      position: relative;
+      width: 316px;
+      height: 200px;
+      background: linear-gradient(145deg, #3f226b, #281349);
+      border-radius: 12px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.62), 0 0 28px rgba(255, 92, 168, 0.22);
+      transition: transform 0.45s ease;
     }
 
-    .letter-sign {
-      font-size: 1.3rem;
-      font-style: italic;
-      font-weight: 700;
-      color: #181c2e;
-      text-align: right;
-      margin-top: 8px;
+    .envelope-stage:not(.open):hover .envelope {
+      transform: translateY(-4px) scale(1.02);
     }
 
-    /* Scene 5: Particle Heart */
-    #heartCanvas {
-      width: 310px;
-      height: 290px;
-      max-width: 100%;
-      margin-top: 8px;
+    .env-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 158px solid transparent;
+      border-right: 158px solid transparent;
+      border-top: 110px solid #56318f;
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.1s linear 0.3s;
+      z-index: 4;
     }
 
-    .finale-names {
-      font-size: 1.5rem;
-      font-style: italic;
-      font-weight: 700;
-      color: var(--gold);
-      margin-top: 4px;
+    .env-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .env-pocket::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      border-left: 162px solid #452675;
+      border-right: 162px solid transparent;
+      border-top: 102px solid transparent;
+      border-bottom: 102px solid #351a5e;
+    }
+
+    .env-pocket::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      border-right: 162px solid #4d2b80;
+      border-left: 162px solid transparent;
+      border-top: 102px solid transparent;
+      border-bottom: 102px solid #3b1e69;
+    }
+
+    .heart-seal {
+      position: absolute;
+      top: 88px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #ff85c0, #e61e6e);
+      border: 3px solid #ffd166;
+      box-shadow: 0 0 22px rgba(255, 92, 168, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      z-index: 5;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .envelope-stage.open .env-flap-top {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-stage.open .heart-seal {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .letter-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(7, 4, 16, 0.74);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+
+    .letter-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .parchment {
+      width: 100%;
+      max-width: 420px;
+      max-height: 78vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #fffaf2 0%, #f8edd9 100%);
+      color: #261b30;
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(255, 209, 102, 0.45);
+      transform: translateY(26px) scale(0.95);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-overlay.show .parchment {
+      transform: translateY(0) scale(1);
+    }
+
+    #heart-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
     }
   </style>
 </head>
 <body>
-  <canvas id="bgCanvas"></canvas>
 
-  <audio id="bgMusic" src="WhatsApp%20Audio%202026-12-31%20at%209.33.55%20PM.mpeg" loop preload="auto"></audio>
-  <button class="music-pill" id="musicBtn" type="button">
-    <span class="music-dot"></span>
-    <span id="musicLabel">Play Music</span>
+  <!-- Starry Sky & Fireworks Canvas -->
+  <canvas id="sky-canvas"></canvas>
+
+  <!-- Background Music Audio Element -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="WhatsApp%20Audio%202026-12-31%20at%209.33.55%20PM.mpeg" type="audio/mpeg" />
+  </audio>
+
+  <!-- Music Toggle Pill -->
+  <button id="music-pill" type="button" class="rounded-full px-3.5 py-2 flex items-center gap-2 text-xs font-semibold text-white/95" aria-label="Toggle music">
+    <span id="music-icon">🔇</span>
+    <span id="music-text">Music Off</span>
   </button>
 
-  <!-- SCENE 1 -->
-  <section class="scene active" id="scene1">
-    <div class="eyebrow">A Special Gift</div>
-    <h2>The Journey to 2027</h2>
-    <p class="sub">ME (Billuu) ke aage aur peeche dono taraf KHAAI hai — dekho Barkuu kaise bachata hai!</p>
-
-    <div class="journey-card">
-      <div class="journey-status" id="statusText">Step 1: Barkuu ko Billuu ke paas bulao</div>
-
-      <svg class="journey-svg" viewBox="0 0 400 370" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="roadGrad" x1="200" y1="55" x2="200" y2="340" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ffd166" />
-            <stop offset="45%" stop-color="#ff4d8d" />
-            <stop offset="100%" stop-color="#3a4578" />
-          </linearGradient>
-          <radialGradient id="portalBg" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffd166" stop-opacity="0.95" />
-            <stop offset="55%" stop-color="#ff4d8d" stop-opacity="0.55" />
-            <stop offset="100%" stop-color="#ff4d8d" stop-opacity="0" />
-          </radialGradient>
-          <radialGradient id="pitGrad" cx="50%" cy="40%" r="60%">
-            <stop offset="0%" stop-color="#020307" />
-            <stop offset="70%" stop-color="#140713" />
-            <stop offset="100%" stop-color="#ff4d8d" stop-opacity="0.7" />
-          </radialGradient>
-        </defs>
-
-        <g>
-          <circle cx="200" cy="44" r="40" fill="url(#portalBg)" />
-          <ellipse cx="200" cy="44" rx="44" ry="20" fill="#121735" stroke="#ffd166" stroke-width="2.5" />
-          <text x="200" y="50" text-anchor="middle" fill="#ffd166" font-size="18" font-weight="800" letter-spacing="1.5">2027</text>
-        </g>
-
-        <path d="M200 66 C 145 110, 260 150, 200 205 C 155 245, 200 280, 200 320"
-              stroke="url(#roadGrad)" stroke-width="20" stroke-linecap="round" opacity="0.28" />
-        <path d="M200 66 C 145 110, 260 150, 200 205 C 155 245, 200 280, 200 320"
-              stroke="url(#roadGrad)" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round" />
-
-        <line x1="28" y1="322" x2="372" y2="322" stroke="#364173" stroke-width="10" stroke-linecap="round" />
-
-        <g transform="translate(88, 322)">
-          <ellipse cx="0" cy="10" rx="34" ry="18" fill="url(#pitGrad)" stroke="#ff4d8d" stroke-width="1.5" />
-          <text x="0" y="14" text-anchor="middle" fill="#ff9ab8" font-size="10" font-weight="800" letter-spacing="1">KHAAI</text>
-        </g>
-
-        <g transform="translate(242, 322)">
-          <ellipse cx="0" cy="10" rx="34" ry="18" fill="url(#pitGrad)" stroke="#ff4d8d" stroke-width="1.5" />
-          <text x="0" y="14" text-anchor="middle" fill="#ff9ab8" font-size="10" font-weight="800" letter-spacing="1">KHAAI</text>
-        </g>
-
-        <g id="meNode" class="char-node" transform="translate(165, 294)">
-          <rect x="-38" y="-16" width="76" height="30" rx="15" fill="#ff4d8d" stroke="#fff" stroke-width="1.5" />
-          <text x="0" y="3" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">ME (Billuu)</text>
-        </g>
-
-        <g id="youNode" class="char-node" transform="translate(328, 294)">
-          <rect x="-42" y="-16" width="84" height="30" rx="15" fill="#ffd166" stroke="#fff" stroke-width="1.5" />
-          <text x="0" y="3" text-anchor="middle" fill="#181c2e" font-size="10.5" font-weight="800">YOU (Barkuu)</text>
-        </g>
-      </svg>
-    </div>
-
-    <button class="cta-btn" id="journeyBtn" type="button">Barkuu ko ME ke paas bhejo &rarr;</button>
-  </section>
-
-  <!-- SCENE 2 -->
-  <section class="scene" id="scene2">
-    <div class="eyebrow">KHAAI Paar Ho Gayi!</div>
-    <h2>Happy New Year</h2>
-    <div class="reveal-year">2027</div>
-    <p class="sub">Har mushkil raaste mein saath rehne ke liye shukriya, <strong>Barkuu</strong>. — <strong>Billuu</strong></p>
-    <button class="cta-btn" id="toMemoriesBtn" type="button">See our memories &rarr;</button>
-  </section>
-
-  <!-- SCENE 3 -->
-  <section class="scene" id="scene3">
-    <div class="eyebrow">Cute Memories</div>
-    <h2>Moments With You</h2>
-
-    <div class="polaroid-wrap">
-      <div class="polaroid">
-        <div class="photo-frame" id="photoFrame"></div>
-        <div class="polaroid-caption" id="photoCaption">Memory #1</div>
-      </div>
-    </div>
-
-    <div class="dots" id="dotsContainer"></div>
-
-    <div class="nav-row">
-      <button class="ghost-btn" id="prevBtn" type="button">&larr; Prev</button>
-      <button class="ghost-btn" id="nextBtn" type="button">Next &rarr;</button>
-    </div>
-
-    <button class="cta-btn" id="toLetterBtn" type="button">A letter for you &rarr;</button>
-  </section>
-
-  <!-- SCENE 4 -->
-  <section class="scene" id="scene4">
-    <div class="eyebrow">Just For You</div>
-    <h2>A Letter for Barkuu</h2>
-
-    <div class="envelope-stage">
-      <div class="envelope-closed" id="envelopeClosed">
-        <div class="env-flap"></div>
-        <div class="heart-seal">&hearts;</div>
-        <div class="env-hint">Tap the heart seal to open</div>
-      </div>
-
-      <div class="letter-paper" id="letterPaper">
-        <h3>Dear Barkuu,</h3>
-        <p>
-          Pata hai? Raaste mein aage aur peeche dono taraf KHAAI thi, lekin jab tum saath aaye toh har mushkil aasaan ho gayi aur hum 2027 ki taraf barh gaye.
+  <!-- =========================================================
+       SCENE 1: JOURNEY PATH WITH KHAAI PITS -> 2027 PORTAL
+       ========================================================= -->
+  <section id="scene-1" class="scene active">
+    <div class="relative z-10 w-full max-w-md h-full flex flex-col items-center justify-between py-5">
+      <div class="text-center px-2">
+        <p class="font-script text-2xl sm:text-3xl glow-gold">
+          A little journey together...
         </p>
-        <p>
-          Yeh naya saal tumhare liye dher sari khushiyan, sukoon, kamyabi aur hansi le kar aaye. Hamesha aise hi mere saath rehna!
+        <p id="journey-caption" class="text-xs sm:text-sm text-purple-200/85 mt-1 transition-all duration-300">
+          Billuu is stuck between two KHAAI pits... tap below ✨
         </p>
-        <div class="letter-sign">Forever yours, Billuu &hearts;</div>
+      </div>
+
+      <div class="relative w-full flex-1 flex items-center justify-center min-h-0 my-1">
+        <svg viewBox="0 0 360 560" class="w-full h-full max-h-[68vh]" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="portalGlow" cx="50%" cy="65%" r="60%">
+              <stop offset="0%" stop-color="#ffd166" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="#ff9f43" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#ff5ca8" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="roadGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#3d2478" />
+              <stop offset="50%" stop-color="#6f41b5" />
+              <stop offset="100%" stop-color="#a262e6" />
+            </linearGradient>
+
+            <linearGradient id="pitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1c0614" />
+              <stop offset="65%" stop-color="#05010a" />
+              <stop offset="100%" stop-color="#020004" />
+            </linearGradient>
+
+            <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- 2027 Glowing Portal -->
+          <g class="portal-glow" transform="translate(180, 72)">
+            <ellipse cx="0" cy="40" rx="88" ry="62" fill="url(#portalGlow)" />
+            <path d="M -52 74 L -52 24 C -52 -16 52 -16 52 24 L 52 74"
+                  fill="rgba(255, 224, 150, 0.22)"
+                  stroke="#ffd166"
+                  stroke-width="3.5" />
+            <rect x="-42" y="-38" width="84" height="30" rx="15"
+                  fill="#180e2e" stroke="#ffd166" stroke-width="2" />
+            <text x="0" y="-18" text-anchor="middle" fill="#ffd166" font-size="16" font-weight="700">
+              2027
+            </text>
+          </g>
+
+          <!-- Curved Road to 2027 -->
+          <path d="M 180 288 C 165 235, 195 185, 180 130"
+                fill="none" stroke="url(#roadGrad)" stroke-width="58" stroke-linecap="round" />
+          <path d="M 180 288 C 165 235, 195 185, 180 130"
+                fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round" />
+
+          <!-- Lower Path Segment where ME stands -->
+          <path d="M 105 432 Q 130 405 148 390"
+                fill="none" stroke="url(#roadGrad)" stroke-width="46" stroke-linecap="round" />
+          <path d="M 105 432 Q 130 405 148 390"
+                fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2.5" stroke-dasharray="8 8" />
+
+          <!-- Right Path where YOU comes from -->
+          <path d="M 315 510 C 292 465, 250 438, 196 420"
+                fill="none" stroke="rgba(77, 238, 234, 0.25)" stroke-width="34" stroke-linecap="round" />
+          <path d="M 315 510 C 292 465, 250 438, 196 420"
+                fill="none" stroke="#4deeea" stroke-width="2.5" stroke-dasharray="8 8" stroke-linecap="round" opacity="0.8" />
+
+          <!-- BACK KHAAI (Behind ME) -->
+          <g transform="translate(86, 488)">
+            <ellipse cx="0" cy="0" rx="54" ry="26" fill="none" stroke="#ff5ca8" stroke-width="2" stroke-dasharray="6 4" opacity="0.85" />
+            <ellipse cx="0" cy="0" rx="48" ry="22" fill="url(#pitGrad)" stroke="#ff3b6b" stroke-width="2.5" />
+            <path d="M -38 -6 L -22 -14 L -6 -8 L 10 -15 L 28 -9 L 40 -2"
+                  fill="none" stroke="#3b1d35" stroke-width="3" stroke-linecap="round" />
+            <rect x="-32" y="-12" width="64" height="20" rx="10" fill="#2b0718" stroke="#ff5ca8" stroke-width="1.5" />
+            <text x="0" y="2" text-anchor="middle" fill="#ffd166" font-size="11" font-weight="800" letter-spacing="1.2">KHAAI</text>
+          </g>
+
+          <!-- FRONT KHAAI (In front of ME) -->
+          <g transform="translate(172, 340)">
+            <ellipse cx="0" cy="0" rx="60" ry="28" fill="none" stroke="#ff5ca8" stroke-width="2.5" stroke-dasharray="7 4" opacity="0.9" />
+            <ellipse cx="0" cy="0" rx="53" ry="24" fill="url(#pitGrad)" stroke="#ff3b6b" stroke-width="3" />
+            <path d="M -42 -6 L -24 -15 L -6 -9 L 12 -16 L 30 -9 L 44 -2"
+                  fill="none" stroke="#471d3d" stroke-width="3.2" stroke-linecap="round" />
+            <text x="0" y="38" text-anchor="middle" fill="#ff85c0" font-size="9" font-weight="600" opacity="0.9">⚠ DEEP GAP</text>
+            <rect x="-34" y="-12" width="68" height="22" rx="11" fill="#2b0718" stroke="#ff5ca8" stroke-width="1.6" />
+            <text x="0" y="3" text-anchor="middle" fill="#ffd166" font-size="12" font-weight="800" letter-spacing="1.4">KHAAI</text>
+          </g>
+
+          <!-- Heart Link when YOU joins ME -->
+          <g id="link-heart" opacity="0" transform="translate(148, 412)">
+            <circle cx="0" cy="0" r="24" fill="rgba(255, 92, 168, 0.25)" filter="url(#softGlow)" />
+            <text x="0" y="6" text-anchor="middle" font-size="22">💖</text>
+          </g>
+
+          <!-- Jump Arc Trail -->
+          <path id="jump-arc" d="M 147 414 Q 82 285 180 266"
+                fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="6 6"
+                opacity="0" filter="url(#softGlow)" />
+
+          <!-- ME (Billuu) -->
+          <g id="badge-me" transform="translate(128, 414)" filter="url(#softGlow)">
+            <rect x="-34" y="-18" width="68" height="36" rx="18" fill="#ff5ca8" stroke="#fff" stroke-width="2" />
+            <text x="0" y="-1" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">ME</text>
+            <text x="0" y="11" text-anchor="middle" fill="#ffe6f2" font-size="8.5" font-weight="600">Billuu</text>
+          </g>
+
+          <!-- YOU (Barkuu) -->
+          <g id="badge-you" transform="translate(295, 496)" filter="url(#softGlow)">
+            <rect x="-36" y="-18" width="72" height="36" rx="18" fill="#4deeea" stroke="#fff" stroke-width="2" />
+            <text x="0" y="-1" text-anchor="middle" fill="#0d1b2a" font-size="11.5" font-weight="800">YOU</text>
+            <text x="0" y="11" text-anchor="middle" fill="#102a43" font-size="8.5" font-weight="700">Barkuu</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="text-center pb-2">
+        <button id="start-journey-btn" type="button" class="btn-primary rounded-full px-8 py-3.5 text-sm sm:text-base font-semibold text-white flex items-center gap-2 mx-auto">
+          <span>Start Our Journey</span>
+          <span>✨</span>
+        </button>
       </div>
     </div>
-
-    <button class="cta-btn" id="toFinaleBtn" type="button">One last thing &rarr;</button>
   </section>
 
-  <!-- SCENE 5 -->
-  <section class="scene" id="scene5">
-    <div class="eyebrow">Forever &amp; Always</div>
-    <h2>Happy New Year 2027</h2>
-    <div class="finale-names">Billuu &amp; Barkuu</div>
-    <canvas id="heartCanvas" width="310" height="290"></canvas>
-    <button class="ghost-btn" id="watchAgainBtn" type="button">&#8635; Watch again</button>
+  <!-- =========================================================
+       SCENE 2: HAPPY NEW YEAR 2027 REVEAL
+       ========================================================= -->
+  <section id="scene-2" class="scene">
+    <div class="relative z-10 text-center max-w-md px-4 flex flex-col items-center">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase border border-amber-300/40 bg-amber-300/10 text-amber-200 mb-5">
+        ✨ Welcome 2027
+      </span>
+
+      <h1 class="font-script text-5xl sm:text-6xl glow-gold leading-tight mb-3">
+        Happy New Year 2027!
+      </h1>
+
+      <p class="text-base sm:text-lg text-purple-100/90 mb-8 font-light">
+        From <span class="font-semibold text-pink-300">Billuu</span> to <span class="font-semibold text-cyan-300">Barkuu</span> ✨
+      </p>
+
+      <button id="to-scene-3" type="button" class="btn-primary rounded-full px-7 py-3.5 text-sm sm:text-base font-semibold text-white">
+        See our memories →
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCENE 3: POLAROID CAROUSEL (10 PHOTOS)
+       ========================================================= -->
+  <section id="scene-3" class="scene">
+    <div class="relative z-10 w-full max-w-md flex flex-col items-center">
+      <div class="text-center mb-3">
+        <h2 class="font-script text-3xl sm:text-4xl glow-gold">Cute Memories</h2>
+        <p class="text-xs sm:text-sm text-purple-200/80 mt-0.5">
+          10 special moments of Billuu &amp; Barkuu ♡
+        </p>
+      </div>
+
+      <div class="w-full flex items-center justify-center gap-2">
+        <button id="prev-slide" type="button" class="shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-lg transition" aria-label="Previous photo">
+          ‹
+        </button>
+
+        <div id="carousel-viewport" class="carousel-viewport">
+          <div id="carousel-track" class="carousel-track"></div>
+        </div>
+
+        <button id="next-slide" type="button" class="shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-lg transition" aria-label="Next photo">
+          ›
+        </button>
+      </div>
+
+      <div id="carousel-dots" class="flex items-center justify-center gap-1.5 mt-3"></div>
+
+      <p class="text-[11px] text-purple-200/65 mt-1.5 mb-4">
+        Swipe or tap arrows • <span id="slide-counter">1 / 10</span>
+      </p>
+
+      <button id="to-scene-4" type="button" class="btn-primary rounded-full px-7 py-3 text-sm sm:text-base font-semibold text-white">
+        Read your letter →
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCENE 4: ENVELOPE LETTER (BILLUU -> BARKUU)
+       ========================================================= -->
+  <section id="scene-4" class="scene">
+    <div class="relative z-10 flex flex-col items-center text-center max-w-md w-full px-4">
+      <h2 class="font-script text-3xl sm:text-4xl glow-gold mb-1">A Letter for Barkuu</h2>
+      <p class="text-xs sm:text-sm text-purple-200/80 mb-8">
+        Tap the heart seal to open your letter 💌
+      </p>
+
+      <div id="envelope-stage" class="envelope-stage" role="button" tabindex="0" aria-label="Open letter envelope">
+        <div class="envelope">
+          <div class="env-flap-top"></div>
+          <div class="env-pocket"></div>
+          <div class="heart-seal">💖</div>
+        </div>
+      </div>
+
+      <p class="text-xs text-purple-300/75 mt-6">
+        From <span class="text-pink-300 font-semibold">Billuu</span> to <span class="text-cyan-300 font-semibold">Barkuu</span>
+      </p>
+    </div>
+
+    <div id="letter-overlay" class="letter-overlay">
+      <div class="parchment">
+        <p class="font-hand text-3xl font-bold text-pink-600 mb-3">Dear Barkuu,</p>
+
+        <div class="font-hand text-2xl leading-relaxed space-y-4 text-[#261b30]">
+          <p>
+            Thank you for every laugh that came out of nowhere, for your patience on difficult days, and for always being there when there was a <span class="font-bold text-rose-600">khaai</span> on either side.
+          </p>
+          <p>
+            Because you came over and helped me jump across, we made it together onto the glowing path to 2027.
+          </p>
+          <p>
+            May 2027 bring you endless joy, peace, health, and every dream your heart holds. Always cheering for you!
+          </p>
+          <p class="pt-2 font-bold text-right text-purple-950">
+            With all my love,<br />
+            Billuu ♡
+          </p>
+        </div>
+
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button id="close-letter-btn" type="button" class="rounded-full px-5 py-2 text-xs font-medium text-purple-900 border border-purple-300 hover:bg-purple-100 transition">
+            Close Letter
+          </button>
+          <button id="to-scene-5" type="button" class="btn-primary rounded-full px-6 py-2.5 text-sm font-semibold text-white">
+            One last thing →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCENE 5: PARTICLE HEART FINALE
+       ========================================================= -->
+  <section id="scene-5" class="scene">
+    <canvas id="heart-canvas"></canvas>
+
+    <div class="relative z-10 w-full h-full flex flex-col items-center justify-end pb-10 sm:pb-12 pointer-events-none px-4 text-center">
+      <h2 class="font-script text-4xl sm:text-5xl glow-gold mb-1">
+        Happy New Year 2027
+      </h2>
+      <p class="text-base sm:text-lg text-pink-200 font-medium tracking-wide mb-6">
+        Billuu &amp; Barkuu ♡
+      </p>
+      <button id="watch-again-btn" type="button" class="btn-gold pointer-events-auto rounded-full px-7 py-3 text-sm sm:text-base font-bold flex items-center gap-2">
+        <span>Watch Again</span>
+        <span>↻</span>
+      </button>
+    </div>
   </section>
 
   <script>
-    const bgCanvas = document.getElementById('bgCanvas');
-    const bgCtx = bgCanvas.getContext('2d');
-    let W, H;
-    const stars = [];
-    const sparks = [];
-    let fireworksActive = false;
+    /* =========================================================
+       1. ALL 10 PHOTOS (EXACT UPLOADED FILENAMES)
+       ========================================================= */
+    const PHOTOS = [
+      { src: 'IMG-20251009-WA0087.jpg', caption: 'Memory #1 • Together ✨', palette: ['#ff5ca8', '#3b1d6e'] },
+      { src: 'IMG-20260912-WA0146~2.jpg', caption: 'Memory #2 • Golden smiles 🌸', palette: ['#ffd166', '#2b1b54'] },
+      { src: 'PXL_20250106_061319995.PORTRAIT~2.jpg', caption: 'Memory #3 • View from above 🌄', palette: ['#4deeea', '#1a2456'] },
+      { src: 'Snapchat-683244356.jpg', caption: 'Memory #4 • Playful moments 🤭', palette: ['#ff758f', '#4a1c40'] },
+      { src: 'Snapchat-779923013.jpg', caption: 'Memory #5 • By the waterfall 💧', palette: ['#64dfdf', '#182848'] },
+      { src: 'Snapchat-1373307765.jpg', caption: 'Memory #6 • Cafe days ☕', palette: ['#f9c74f', '#2d1e4f'] },
+      { src: 'WhatsApp Image 2026-12-31 at 9.14.58 PM (1).jpeg', caption: 'Memory #7 • Silly laughs 😂♡', palette: ['#43aa8b', '#192a51'] },
+      { src: 'WhatsApp Image 2026-12-31 at 9.14.58 PM (2).jpeg', caption: 'Memory #8 • Always by my side ✌️', palette: ['#4deeea', '#24184a'] },
+      { src: 'WhatsApp Image 2026-12-31 at 9.14.59 PM (2).jpeg', caption: 'Memory #9 • Mirror memories ✨', palette: ['#c77dff', '#1e123b'] },
+      { src: 'WhatsApp Image 2026-12-31 at 9.14.59 PM.jpeg', caption: 'Memory #10 • Billuu & Barkuu 💖', palette: ['#ff5ca8', '#1f143d'] }
+    ];
 
-    function resizeBg() {
-      W = bgCanvas.width = window.innerWidth;
-      H = bgCanvas.height = window.innerHeight;
+    /* =========================================================
+       2. BACKGROUND MUSIC CONTROLLER
+       ========================================================= */
+    const bgMusic = document.getElementById('bg-music');
+    const musicPill = document.getElementById('music-pill');
+    const musicIcon = document.getElementById('music-icon');
+    const musicText = document.getElementById('music-text');
+    let isMusicPlaying = false;
+    let audioAvailable = true;
+
+    function syncMusicUI() {
+      if (!audioAvailable) {
+        musicIcon.textContent = '🎵';
+        musicText.textContent = isMusicPlaying ? 'Playing' : 'Audio Ready';
+      } else {
+        musicIcon.textContent = isMusicPlaying ? '🔊' : '🔇';
+        musicText.textContent = isMusicPlaying ? 'Music On' : 'Music Off';
+      }
+      musicPill.classList.toggle('playing', isMusicPlaying);
     }
-    window.addEventListener('resize', resizeBg);
-    resizeBg();
 
-    for (let i = 0; i < 95; i++) {
-      stars.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
+    bgMusic.addEventListener('error', () => {
+      audioAvailable = false;
+      syncMusicUI();
+    });
+
+    function playBackgroundMusic() {
+      bgMusic.volume = 0.72;
+      const p = bgMusic.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          isMusicPlaying = true;
+          audioAvailable = true;
+          syncMusicUI();
+        }).catch(() => {
+          isMusicPlaying = false;
+          syncMusicUI();
+        });
+      }
+    }
+
+    musicPill.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isMusicPlaying) {
+        bgMusic.pause();
+        isMusicPlaying = false;
+        syncMusicUI();
+      } else {
+        playBackgroundMusic();
+      }
+    });
+
+    /* =========================================================
+       3. STARRY SKY & FIREWORKS CANVAS
+       ========================================================= */
+    const skyCanvas = document.getElementById('sky-canvas');
+    const skyCtx = skyCanvas.getContext('2d');
+    let stars = [];
+    let fireworks = [];
+    let fireworksEnabled = false;
+    let fwTick = 0;
+
+    function resizeSky() {
+      skyCanvas.width = window.innerWidth;
+      skyCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 115 }, () => ({
+        x: Math.random() * skyCanvas.width,
+        y: Math.random() * skyCanvas.height,
         r: Math.random() * 1.6 + 0.4,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.015 + Math.random() * 0.025
-      });
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.005,
+        dir: Math.random() > 0.5 ? 1 : -1
+      }));
     }
 
-    function launchFirework() {
-      const cx = Math.random() * W * 0.8 + W * 0.1;
-      const cy = Math.random() * H * 0.45 + H * 0.08;
-      const colors = ['#ffd166', '#ff4d8d', '#64dfdf', '#ffffff', '#ff8a5b'];
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      for (let i = 0; i < 42; i++) {
-        const ang = (Math.PI * 2 * i) / 42 + Math.random() * 0.1;
-        const spd = 1.6 + Math.random() * 3.4;
-        sparks.push({
-          x: cx, y: cy,
-          vx: Math.cos(ang) * spd,
-          vy: Math.sin(ang) * spd,
-          life: 1,
+    const fwPalette = ['#ffd166', '#ff5ca8', '#4deeea', '#ff9f43', '#c77dff'];
+
+    function burstFirework(x, y) {
+      const color = fwPalette[Math.floor(Math.random() * fwPalette.length)];
+      for (let i = 0; i < 40; i++) {
+        const angle = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.14;
+        const speed = Math.random() * 3.6 + 1.3;
+        fireworks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          size: Math.random() * 2.2 + 1.1,
           color
         });
       }
     }
 
-    let fwTimer = 0;
-    function renderBg() {
-      bgCtx.clearRect(0, 0, W, H);
+    function renderSky() {
+      skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+
       for (const s of stars) {
-        s.phase += s.speed;
-        const alpha = 0.25 + 0.75 * Math.abs(Math.sin(s.phase));
-        bgCtx.beginPath();
-        bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        bgCtx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
-        bgCtx.fill();
+        s.alpha += s.speed * s.dir;
+        if (s.alpha >= 1 || s.alpha <= 0.15) s.dir *= -1;
+        skyCtx.beginPath();
+        skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        skyCtx.fillStyle = `rgba(255, 242, 224, ${s.alpha})`;
+        skyCtx.fill();
       }
 
-      if (fireworksActive) {
-        fwTimer++;
-        if (fwTimer % 36 === 1) launchFirework();
+      if (fireworksEnabled) {
+        fwTick++;
+        if (fwTick % 48 === 1) {
+          burstFirework(
+            skyCanvas.width * (0.18 + Math.random() * 0.64),
+            skyCanvas.height * (0.15 + Math.random() * 0.36)
+          );
+        }
       }
 
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const sp = sparks[i];
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.vy += 0.04;
-        sp.life -= 0.016;
-        if (sp.life <= 0) {
-          sparks.splice(i, 1);
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const p = fireworks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.038;
+        p.alpha -= 0.014;
+        if (p.alpha <= 0) {
+          fireworks.splice(i, 1);
           continue;
         }
-        bgCtx.beginPath();
-        bgCtx.arc(sp.x, sp.y, 2.2, 0, Math.PI * 2);
-        bgCtx.fillStyle = sp.color;
-        bgCtx.globalAlpha = sp.life;
-        bgCtx.fill();
-        bgCtx.globalAlpha = 1;
+        skyCtx.beginPath();
+        skyCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        skyCtx.fillStyle = p.color;
+        skyCtx.globalAlpha = p.alpha;
+        skyCtx.fill();
       }
+      skyCtx.globalAlpha = 1;
 
-      requestAnimationFrame(renderBg);
-    }
-    renderBg();
-
-    const bgMusic = document.getElementById('bgMusic');
-    const musicBtn = document.getElementById('musicBtn');
-    const musicLabel = document.getElementById('musicLabel');
-    let musicOn = false;
-
-    function playMusic() {
-      bgMusic.play().then(() => {
-        musicOn = true;
-        musicBtn.classList.add('playing');
-        musicLabel.textContent = 'Music On';
-      }).catch(() => {});
+      requestAnimationFrame(renderSky);
     }
 
-    musicBtn.addEventListener('click', () => {
-      if (!musicOn) playMusic();
-      else {
-        bgMusic.pause();
-        musicOn = false;
-        musicBtn.classList.remove('playing');
-        musicLabel.textContent = 'Play Music';
-      }
-    });
+    resizeSky();
+    renderSky();
+    window.addEventListener('resize', resizeSky);
 
-    const scenes = document.querySelectorAll('.scene');
-    function goToScene(id) {
-      scenes.forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      fireworksActive = (id === 'scene2' || id === 'scene5');
-      if (id === 'scene2') launchFirework();
+    /* =========================================================
+       4. SCENE CONTROLLER
+       ========================================================= */
+    const sceneEls = {
+      1: document.getElementById('scene-1'),
+      2: document.getElementById('scene-2'),
+      3: document.getElementById('scene-3'),
+      4: document.getElementById('scene-4'),
+      5: document.getElementById('scene-5')
+    };
+
+    function showScene(num) {
+      Object.values(sceneEls).forEach(el => el.classList.remove('active'));
+      if (sceneEls[num]) sceneEls[num].classList.add('active');
+
+      fireworksEnabled = (num === 2);
+      if (num === 2) {
+        burstFirework(skyCanvas.width * 0.5, skyCanvas.height * 0.3);
+      }
+
+      if (num === 5) startHeartFinale();
+      else stopHeartFinale();
     }
 
-    const meNode = document.getElementById('meNode');
-    const youNode = document.getElementById('youNode');
-    const statusText = document.getElementById('statusText');
-    const journeyBtn = document.getElementById('journeyBtn');
-    let step = 0;
+    /* =========================================================
+       5. SCENE 1: JOURNEY OVER KHAAI -> 2027 PORTAL
+       ========================================================= */
+    const badgeMe = document.getElementById('badge-me');
+    const badgeYou = document.getElementById('badge-you');
+    const linkHeart = document.getElementById('link-heart');
+    const jumpArc = document.getElementById('jump-arc');
+    const journeyCaption = document.getElementById('journey-caption');
+    const startJourneyBtn = document.getElementById('start-journey-btn');
+    let journeyAnimId = null;
+    let journeyActive = false;
 
-    journeyBtn.addEventListener('click', () => {
-      playMusic();
-      if (step === 0) {
-        youNode.setAttribute('transform', 'translate(210, 250)');
-        statusText.textContent = 'Barkuu (YOU) chal kar Billuu (ME) ke paas aaya!';
-        journeyBtn.textContent = 'KHAAI se jump karwao →';
-        step = 1;
-      } else if (step === 1) {
-        statusText.textContent = 'Dono ne mil kar KHAAI jump ki aur 2027 ke path par chale!';
-        meNode.setAttribute('transform', 'translate(200, 195)');
-        youNode.setAttribute('transform', 'translate(200, 225)');
-        journeyBtn.textContent = '2027 Portal mein jao →';
-        step = 2;
-      } else if (step === 2) {
-        meNode.setAttribute('transform', 'translate(200, 82)');
-        youNode.setAttribute('transform', 'translate(200, 112)');
-        statusText.textContent = 'Manzil mil gayi — Welcome to 2027!';
-        setTimeout(() => goToScene('scene2'), 750);
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function resetJourneyScene() {
+      if (journeyAnimId) cancelAnimationFrame(journeyAnimId);
+      journeyActive = false;
+      badgeMe.setAttribute('transform', 'translate(128, 414)');
+      badgeYou.setAttribute('transform', 'translate(295, 496)');
+      linkHeart.setAttribute('opacity', '0');
+      jumpArc.setAttribute('opacity', '0');
+      journeyCaption.textContent = 'Billuu is stuck between two KHAAI pits... tap below ✨';
+      startJourneyBtn.style.opacity = '1';
+      startJourneyBtn.style.pointerEvents = 'auto';
+    }
+
+    function startJourneyAnimation() {
+      if (journeyActive) return;
+      journeyActive = true;
+      playBackgroundMusic();
+      startJourneyBtn.style.opacity = '0';
+      startJourneyBtn.style.pointerEvents = 'none';
+
+      const t0 = performance.now();
+
+      function step(now) {
+        const elapsed = (now - t0) / 1000;
+
+        if (elapsed < 1.8) {
+          const t = easeInOutCubic(elapsed / 1.8);
+          const x = 295 + (166 - 295) * t;
+          const y = 496 + (414 - 496) * t;
+          badgeYou.setAttribute('transform', `translate(${x}, ${y})`);
+          journeyCaption.textContent = 'Barkuu is coming over to Billuu... 💫';
+        }
+        else if (elapsed < 2.5) {
+          badgeYou.setAttribute('transform', 'translate(166, 414)');
+          const pulse = Math.sin(((elapsed - 1.8) / 0.7) * Math.PI);
+          linkHeart.setAttribute('opacity', String(Math.min(1, pulse * 1.4)));
+          linkHeart.setAttribute('transform', `translate(147, 412) scale(${0.8 + pulse * 0.45})`);
+          journeyCaption.textContent = 'Barkuu & Billuu team up to cross the KHAAI! 💖';
+        }
+        else if (elapsed < 4.2) {
+          const t = easeInOutCubic((elapsed - 2.5) / 1.7);
+          const inv = 1 - t;
+          const p0x = 147, p0y = 414;
+          const cx = 82, cy = 285;
+          const p1x = 180, p1y = 266;
+          const midX = inv * inv * p0x + 2 * inv * t * cx + t * t * p1x;
+          const midY = inv * inv * p0y + 2 * inv * t * cy + t * t * p1y;
+
+          badgeMe.setAttribute('transform', `translate(${midX - 24}, ${midY})`);
+          badgeYou.setAttribute('transform', `translate(${midX + 24}, ${midY})`);
+          linkHeart.setAttribute('transform', `translate(${midX}, ${midY - 22})`);
+          linkHeart.setAttribute('opacity', '0.95');
+          jumpArc.setAttribute('opacity', '0.75');
+          journeyCaption.textContent = 'Jumping over the KHAAI onto the 2027 path! 🚀';
+        }
+        else if (elapsed < 6.2) {
+          const t = easeInOutCubic((elapsed - 4.2) / 2.0);
+          const midX = 180;
+          const midY = 266 + (116 - 266) * t;
+          const scale = 1 - t * 0.35;
+
+          badgeMe.setAttribute('transform', `translate(${midX - 24 * scale}, ${midY}) scale(${scale})`);
+          badgeYou.setAttribute('transform', `translate(${midX + 24 * scale}, ${midY}) scale(${scale})`);
+          linkHeart.setAttribute('transform', `translate(${midX}, ${midY - 20 * scale}) scale(${scale})`);
+          jumpArc.setAttribute('opacity', String(Math.max(0, 0.75 - t)));
+          journeyCaption.textContent = 'Entering 2027 together... ✨';
+        }
+        else {
+          journeyActive = false;
+          showScene(2);
+          return;
+        }
+
+        journeyAnimId = requestAnimationFrame(step);
       }
-    });
 
-    document.getElementById('toMemoriesBtn').addEventListener('click', () => {
-      goToScene('scene3');
-      renderPhoto();
-    });
+      journeyAnimId = requestAnimationFrame(step);
+    }
 
-    const photos = [
-      { src: 'IMG-20251009-WA0087.jpg', caption: 'Memory #1' },
-      { src: 'IMG-20260912-WA0146~2.jpg', caption: 'Memory #2' },
-      { src: 'PXL_20241228_171416167.MP~2.jpg', caption: 'Memory #3' },
-      { src: 'Snapchat-1373307765.jpg', caption: 'Memory #4' },
-      { src: 'Snapchat-1851045193.jpg', caption: 'Memory #5' },
-      { src: 'Snapchat-683244356.jpg', caption: 'Memory #6' },
-      { src: 'Snapchat-779923013.jpg', caption: 'Memory #7' },
-      { src: 'WhatsApp Image 2026-12-31 at 9.14.58 PM (2).jpeg', caption: 'Memory #8' },
-      { src: 'WhatsApp Image 2026-12-31 at 9.14.59 PM (2).jpeg', caption: 'Memory #9' },
-      { src: 'WhatsApp Image 2026-12-31 at 9.14.59 PM.jpeg', caption: 'Memory #10' }
-    ];
+    startJourneyBtn.addEventListener('click', startJourneyAnimation);
+    document.getElementById('to-scene-3').addEventListener('click', () => showScene(3));
 
-    let idx = 0;
-    const photoFrame = document.getElementById('photoFrame');
-    const photoCaption = document.getElementById('photoCaption');
-    const dotsContainer = document.getElementById('dotsContainer');
+    /* =========================================================
+       6. SCENE 3: 10 PHOTO POLAROID CAROUSEL + CANVAS FALLBACK
+       ========================================================= */
+    const trackEl = document.getElementById('carousel-track');
+    const dotsEl = document.getElementById('carousel-dots');
+    const counterEl = document.getElementById('slide-counter');
+    let activeSlide = 0;
 
-    photos.forEach((_, i) => {
-      const d = document.createElement('button');
-      d.className = 'dot' + (i === 0 ? ' active' : '');
-      d.addEventListener('click', () => { idx = i; renderPhoto(); });
-      dotsContainer.appendChild(d);
-    });
+    function drawFallbackCanvas(canvas, photo, index) {
+      const ctx = canvas.getContext('2d');
+      canvas.width = 400;
+      canvas.height = 500;
+      const [c1, c2] = photo.palette;
 
-    function renderPhoto() {
-      const p = photos[idx];
-      photoFrame.innerHTML = '';
-      const img = document.createElement('img');
-      img.src = encodeURI(p.src);
-      img.alt = p.caption;
-      photoFrame.appendChild(img);
-      photoCaption.textContent = p.caption;
-      [...dotsContainer.children].forEach((dot, i) => {
-        dot.classList.toggle('active', i === idx);
+      const grad = ctx.createLinearGradient(0, 0, 400, 500);
+      grad.addColorStop(0, c2);
+      grad.addColorStop(0.55, '#170f2e');
+      grad.addColorStop(1, c1);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 400, 500);
+
+      for (let i = 0; i < 26; i++) {
+        const sx = ((i * 73) % 360) + 20;
+        const sy = ((i * 97) % 420) + 30;
+        ctx.beginPath();
+        ctx.arc(sx, sy, (i % 3) + 1.4, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,209,102,0.85)' : 'rgba(255,255,255,0.75)';
+        ctx.fill();
+      }
+
+      ctx.save();
+      ctx.translate(200, 205);
+      ctx.beginPath();
+      ctx.moveTo(0, 26);
+      ctx.bezierCurveTo(-48, -14, -52, -62, 0, -34);
+      ctx.bezierCurveTo(52, -62, 48, -14, 0, 26);
+      ctx.fillStyle = 'rgba(255, 92, 168, 0.35)';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ffd166';
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#ffd166';
+      ctx.font = 'bold 24px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Photo ${index + 1} of 10`, 200, 285);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '600 18px Inter, sans-serif';
+      ctx.fillText('Billuu & Barkuu • 2027', 200, 318);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      ctx.font = '13px Inter, sans-serif';
+      ctx.fillText(photo.src, 200, 355);
+    }
+
+    function buildPhotoCarousel() {
+      trackEl.innerHTML = '';
+      dotsEl.innerHTML = '';
+
+      PHOTOS.forEach((photo, i) => {
+        const slide = document.createElement('div');
+        slide.className = 'polaroid-slide';
+
+        const card = document.createElement('div');
+        card.className = 'polaroid-card';
+
+        const box = document.createElement('div');
+        box.className = 'photo-box';
+
+        const img = document.createElement('img');
+        img.src = encodeURI(photo.src);
+        img.alt = photo.caption;
+        img.onerror = () => {
+          box.innerHTML = '';
+          const fb = document.createElement('canvas');
+          fb.className = 'fallback-art';
+          box.appendChild(fb);
+          drawFallbackCanvas(fb, photo, i);
+        };
+        box.appendChild(img);
+
+        const cap = document.createElement('p');
+        cap.className = 'font-hand text-2xl text-center text-purple-950 mt-2.5 leading-snug';
+        cap.textContent = photo.caption;
+
+        card.appendChild(box);
+        card.appendChild(cap);
+        slide.appendChild(card);
+        trackEl.appendChild(slide);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'w-2 h-2 rounded-full transition-all duration-300 bg-white/30';
+        dot.setAttribute('aria-label', `Go to photo ${i + 1}`);
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsEl.appendChild(dot);
+      });
+
+      goToSlide(0);
+    }
+
+    function goToSlide(index) {
+      activeSlide = (index + PHOTOS.length) % PHOTOS.length;
+      trackEl.style.transform = `translateX(-${activeSlide * 100}%)`;
+      counterEl.textContent = `${activeSlide + 1} / ${PHOTOS.length}`;
+
+      Array.from(dotsEl.children).forEach((d, idx) => {
+        if (idx === activeSlide) {
+          d.className = 'w-5 h-2 rounded-full transition-all duration-300 bg-amber-300';
+        } else {
+          d.className = 'w-2 h-2 rounded-full transition-all duration-300 bg-white/30';
+        }
       });
     }
 
-    document.getElementById('prevBtn').addEventListener('click', () => {
-      idx = (idx - 1 + photos.length) % photos.length;
-      renderPhoto();
-    });
-    document.getElementById('nextBtn').addEventListener('click', () => {
-      idx = (idx + 1) % photos.length;
-      renderPhoto();
-    });
+    document.getElementById('prev-slide').addEventListener('click', () => goToSlide(activeSlide - 1));
+    document.getElementById('next-slide').addEventListener('click', () => goToSlide(activeSlide + 1));
 
-    document.getElementById('toLetterBtn').addEventListener('click', () => goToScene('scene4'));
-
-    const envelopeClosed = document.getElementById('envelopeClosed');
-    const letterPaper = document.getElementById('letterPaper');
-    envelopeClosed.addEventListener('click', () => {
-      envelopeClosed.style.display = 'none';
-      letterPaper.classList.add('open');
-    });
-
-    document.getElementById('toFinaleBtn').addEventListener('click', () => {
-      goToScene('scene5');
-      startHeart();
-    });
-
-    let heartRunning = false;
-    function startHeart() {
-      if (heartRunning) return;
-      heartRunning = true;
-      const c = document.getElementById('heartCanvas');
-      const ctx = c.getContext('2d');
-      const pts = [];
-      const total = 260;
-
-      for (let i = 0; i < total; i++) {
-        const t = (Math.PI * 2 * i) / total;
-        const hx = 16 * Math.pow(Math.sin(t), 3);
-        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-        pts.push({
-          tx: c.width / 2 + hx * 7.8,
-          ty: c.height / 2 + hy * 7.8 - 6,
-          x: Math.random() * c.width,
-          y: Math.random() * c.height,
-          r: 1.5 + Math.random() * 2,
-          color: i % 3 === 0 ? '#ffd166' : '#ff4d8d'
-        });
+    const viewportEl = document.getElementById('carousel-viewport');
+    let swipeStartX = 0;
+    viewportEl.addEventListener('touchstart', (e) => {
+      swipeStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    viewportEl.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - swipeStartX;
+      if (Math.abs(dx) > 38) {
+        if (dx < 0) goToSlide(activeSlide + 1);
+        else goToSlide(activeSlide - 1);
       }
+    }, { passive: true });
 
-      function tick() {
-        ctx.clearRect(0, 0, c.width, c.height);
-        const beat = 1 + Math.sin(Date.now() * 0.0045) * 0.055;
-        for (const p of pts) {
-          const dx = c.width / 2 + (p.tx - c.width / 2) * beat;
-          const dy = c.height / 2 + (p.ty - c.height / 2) * beat;
-          p.x += (dx - p.x) * 0.08;
-          p.y += (dy - p.y) * 0.08;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
-        }
-        requestAnimationFrame(tick);
-      }
-      tick();
+    buildPhotoCarousel();
+    document.getElementById('to-scene-4').addEventListener('click', () => showScene(4));
+
+    /* =========================================================
+       7. SCENE 4: ENVELOPE LETTER
+       ========================================================= */
+    const envelopeStage = document.getElementById('envelope-stage');
+    const letterOverlay = document.getElementById('letter-overlay');
+
+    function openEnvelopeLetter() {
+      envelopeStage.classList.add('open');
+      setTimeout(() => {
+        letterOverlay.classList.add('show');
+      }, 420);
     }
 
-    document.getElementById('watchAgainBtn').addEventListener('click', () => {
-      step = 0;
-      meNode.setAttribute('transform', 'translate(165, 294)');
-      youNode.setAttribute('transform', 'translate(328, 294)');
-      statusText.textContent = 'Step 1: Barkuu ko Billuu ke paas bulao';
-      journeyBtn.textContent = 'Barkuu ko ME ke paas bhejo →';
-      envelopeClosed.style.display = 'flex';
-      letterPaper.classList.remove('open');
-      idx = 0;
-      goToScene('scene1');
+    envelopeStage.addEventListener('click', openEnvelopeLetter);
+    envelopeStage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openEnvelopeLetter();
+    });
+
+    document.getElementById('close-letter-btn').addEventListener('click', () => {
+      letterOverlay.classList.remove('show');
+      setTimeout(() => envelopeStage.classList.remove('open'), 240);
+    });
+
+    document.getElementById('to-scene-5').addEventListener('click', () => {
+      letterOverlay.classList.remove('show');
+      showScene(5);
+    });
+
+    /* =========================================================
+       8. SCENE 5: PULSING PARTICLE HEART FINALE
+       ========================================================= */
+    const heartCanvas = document.getElementById('heart-canvas');
+    const hCtx = heartCanvas.getContext('2d');
+    let heartPts = [];
+    let heartRaf = null;
+    const heartColors = ['#ff5ca8', '#ff2e63', '#ffd166', '#ff85c0'];
+
+    function setupHeartFinale() {
+      heartCanvas.width = window.innerWidth;
+      heartCanvas.height = window.innerHeight;
+      heartPts = [];
+
+      const scale = Math.min(heartCanvas.width, heartCanvas.height) * 0.017;
+      const cx = heartCanvas.width / 2;
+      const cy = heartCanvas.height * 0.42;
+      const count = 400;
+
+      for (let i = 0; i < count; i++) {
+        const t = (Math.PI * 2 * i) / count;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        const spread = 0.75 + Math.random() * 0.38;
+
+        heartPts.push({
+          x: Math.random() * heartCanvas.width,
+          y: Math.random() * heartCanvas.height,
+          tx: cx + hx * scale * spread,
+          ty: cy + hy * scale * spread,
+          vx: 0,
+          vy: 0,
+          r: Math.random() * 2.1 + 1.1,
+          color: heartColors[Math.floor(Math.random() * heartColors.length)]
+        });
+      }
+    }
+
+    function animateHeartFinale(now) {
+      hCtx.clearRect(0, 0, heartCanvas.width, heartCanvas.height);
+      const pulse = 1 + Math.sin(now * 0.0032) * 0.045;
+      const cx = heartCanvas.width / 2;
+      const cy = heartCanvas.height * 0.42;
+
+      for (const p of heartPts) {
+        const dx = cx + (p.tx - cx) * pulse;
+        const dy = cy + (p.ty - cy) * pulse;
+        p.vx += (dx - p.x) * 0.042;
+        p.vy += (dy - p.y) * 0.042;
+        p.vx *= 0.84;
+        p.vy *= 0.84;
+        p.x += p.vx;
+        p.y += p.vy;
+
+        hCtx.beginPath();
+        hCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        hCtx.fillStyle = p.color;
+        hCtx.shadowColor = p.color;
+        hCtx.shadowBlur = 8;
+        hCtx.fill();
+      }
+      hCtx.shadowBlur = 0;
+
+      heartRaf = requestAnimationFrame(animateHeartFinale);
+    }
+
+    function startHeartFinale() {
+      setupHeartFinale();
+      if (!heartRaf) heartRaf = requestAnimationFrame(animateHeartFinale);
+    }
+
+    function stopHeartFinale() {
+      if (heartRaf) {
+        cancelAnimationFrame(heartRaf);
+        heartRaf = null;
+      }
+    }
+
+    document.getElementById('watch-again-btn').addEventListener('click', () => {
+      envelopeStage.classList.remove('open');
+      letterOverlay.classList.remove('show');
+      goToSlide(0);
+      resetJourneyScene();
+      showScene(1);
     });
   </script>
 </body>
-</html>
+</html>   
